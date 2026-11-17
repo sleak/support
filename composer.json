@@ -1,0 +1,39 @@
+{
+    "name": "sleak/support",
+    "type": "package",
+    "description": "Shared utilities for the Sleak theme: attribute, class, and inline-style factories, slugs, and general helpers.",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Adam Alexandersson",
+            "email": "adam@alexandersson.email"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Sleak\\Support\\": "src/"
+        }
+    },
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.29",
+        "orchestra/testbench": "^9.0|^10.0|^11.0",
+        "pestphp/pest": "^3.8"
+    },
+    "scripts": {
+        "test": "pest",
+        "analyse": "phpstan analyse",
+        "format": "pint"
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "prefer-stable": true
+}
