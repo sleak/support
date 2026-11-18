@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `Color` converts hex, RGB, HSL, and OKLCH, and covers mixing, contrast, and CSS color strings.
+
 ## 1.0.0
 
 - Initial release.

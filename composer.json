@@ -1,7 +1,7 @@
 {
     "name": "sleak/support",
     "type": "package",
-    "description": "Shared utilities for the Sleak theme: attribute, class, and inline-style factories, slugs, and general helpers.",
+    "description": "Shared utilities for the Sleak theme: attribute, class, and inline-style factories, color, slugs, and general helpers.",
     "license": "MIT",
     "authors": [
         {
