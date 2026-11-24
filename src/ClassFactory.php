@@ -23,7 +23,7 @@ class ClassFactory
      */
     public function get()
     {
-        return \esc_attr($this->class_string);
+        return (string) ($this->class_string ?? '');
     }
 
     /**

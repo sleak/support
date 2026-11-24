@@ -79,6 +79,15 @@ it('removes an attribute and ignores missing or empty names', function () {
         ->and($factory->toArray())->toBe(['class' => 'card']);
 });
 
+it('escapes names and values when rendered as html', function () {
+    $factory = new AttributeFactory;
+    $factory->add('title', 'a"b<c>&');
+    $factory->add('"><script>', 'x');
+
+    expect($factory->get())->toBe('&quot;&gt;&lt;script&gt;="x" title="a&quot;b&lt;c&gt;&amp;"')
+        ->and($factory->toArray()['title'])->toBe('a"b<c>&');
+});
+
 it('accepts names Parity would reject', function () {
     $factory = new AttributeFactory;
     $factory->add('not a name', 'x');

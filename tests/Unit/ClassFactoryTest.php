@@ -38,9 +38,9 @@ it('reports whether remove found the class', function () {
         ->and($factory->get())->toBe('');
 });
 
-it('escapes the class string through esc_attr', function () {
+it('returns the class list unescaped', function () {
     $factory = new ClassFactory;
-    $factory->add('say"hi"');
+    $factory->add('say"hi" [&>svg]:size-full');
 
-    expect($factory->get())->toBe('say&quot;hi&quot;');
+    expect($factory->get())->toBe('say"hi" [&>svg]:size-full');
 });

@@ -29,9 +29,8 @@ class AttributeFactory
                 $this->attributes[$attr] = [];
             }
 
-            // Escape JSON
             if (is_array($value) || is_object($value)) {
-                $value = htmlspecialchars(json_encode($value), ENT_QUOTES, 'UTF-8');
+                $value = json_encode($value);
             }
 
             $this->attributes[$attr] = $value;
@@ -53,9 +52,8 @@ class AttributeFactory
                 $this->attributes[$attr] = [];
             }
 
-            // Escape JSON
             if (is_array($value) || is_object($value)) {
-                $value = htmlspecialchars(json_encode($value), ENT_QUOTES, 'UTF-8');
+                $value = json_encode($value);
             }
 
             $this->attributes[$attr] = $value;
@@ -98,11 +96,13 @@ class AttributeFactory
 
         // Convert all attributes to string
         $this->attributes_string = implode(' ', array_map(function ($key) {
+            $name = htmlspecialchars((string) $key, ENT_QUOTES, 'UTF-8');
+
             if (is_bool($this->attributes[$key])) {
-                return $this->attributes[$key] ? $key : '';
+                return $this->attributes[$key] ? $name : '';
             }
 
-            return $key.'="'.$this->attributes[$key].'"';
+            return $name.'="'.htmlspecialchars((string) $this->attributes[$key], ENT_QUOTES, 'UTF-8').'"';
         }, array_keys($this->attributes)));
     }
 }
