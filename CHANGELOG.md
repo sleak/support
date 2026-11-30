@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 1.0.1 - 2026-11-30
+
+- Shared bug and feature-request templates.
+- Dependabot checks Composer and GitHub Actions weekly.
+- A release skill for Cursor and Claude.
+
 ## 1.0.0 - 2026-11-30
 
 - `AttributeFactory`, `ClassFactory`, `InlineStyleFactory`, `Color`, `Slug`, and `General`.
