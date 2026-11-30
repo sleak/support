@@ -1,6 +1,6 @@
 # sleak/support
 
-Small, framework-light helpers shared by the Sleak theme. The classes are the theme utilities moved out of `App\Utilities`.
+Small, framework-light helpers shared by the Sleak theme.
 
 | Class | Purpose |
 |-------|---------|
@@ -32,11 +32,9 @@ For local development, point Composer at a checkout:
 }
 ```
 
-`ClassFactory::get()` calls WordPress `esc_attr()` when that function exists. Outside WordPress, define `esc_attr()` yourself or the call will fail. The test suite ships a stand-in.
+`ClassFactory::get()` returns the joined class string without escaping. `AttributeFactory::get()` escapes names and values. `toArray()` stays raw.
 
 `orchestra/testbench` is a dev dependency so Larastan can boot an application. The library itself does not need it.
-
-Publishing to Packagist under the `sleak` vendor is a manual step.
 
 ## Documentation
 

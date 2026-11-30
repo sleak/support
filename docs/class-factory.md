@@ -1,6 +1,6 @@
 # ClassFactory
 
-`Sleak\Support\ClassFactory` collects class names, drops duplicates, and escapes the result.
+`Sleak\Support\ClassFactory` collects class names and drops duplicates. The string is not escaped. Escape it where it is written into markup.
 
 ```php
 $classes = (new Sleak\Support\ClassFactory)
@@ -19,6 +19,6 @@ echo $classes->get(); // card wide
 | `apply($class)` | `add()` that returns `$this`. |
 | `remove($class)` | Removes one exact name. Returns `true` when it was present. |
 | `unapply($class)` | `remove()` that returns `$this`. |
-| `get()` | The joined string passed through WordPress `esc_attr()`. |
+| `get()` | The joined class string, or an empty string before the first `add` / `apply`. |
 
-`get()` requires `esc_attr()` to exist. WordPress provides it. The test suite defines a `htmlspecialchars` stand-in when the function is missing. Call `add()` or `apply()` before `get()`; the combined string is only set from `join()`.
+Call `add()` or `apply()` before `get()`. The combined string is only set from `join()`.

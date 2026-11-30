@@ -16,10 +16,10 @@ echo $attributes->get();
 
 | Method | Behavior |
 |--------|----------|
-| `add($attr, $value)` | Sets `$attr` when both arguments are not `''`. Arrays and objects are `json_encode`d and passed through `htmlspecialchars`. A later `add` for the same name replaces the value. |
+| `add($attr, $value)` | Sets `$attr` when both arguments are not `''`. Arrays and objects are stored as JSON. A later `add` for the same name replaces the value. |
 | `data($attr, $value)` | Same as `add`, with `data-` prefixed to the name. |
 | `remove($attr)` | Unsets the name when it exists. `false` and `''` are ignored. Always rebuilds the string. |
 | `toArray()` | The current name/value map. |
-| `get()` | The attribute string, or `null` before the first successful `add` / `data`. Names are sorted with `ksort`. Booleans render as the bare name when `true` and as an empty token when `false`. Everything else renders as `name="value"`. |
+| `get()` | The attribute string, or `null` before the first successful `add` / `data`. Names are sorted with `ksort`. Names and values are escaped with `htmlspecialchars`. Booleans render as the bare name when `true` and as an empty token when `false`. Everything else renders as `name="value"`. `toArray()` stays raw. |
 
 Names are not validated. `not a name` is stored as-is. Parity's factory rejects names that fail its pattern; this one does not. See [parity-overlap.md](parity-overlap.md).
