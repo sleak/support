@@ -11,7 +11,7 @@ description: >-
 
 The package version is the git tag. `composer.json` has no version field. Do not add one.
 
-Support does not require Acorn. Its PHP constraint stays `^8.2` and `illuminate/support` stays `^11.0|^12.0|^13.0` unless the code itself drops a line.
+Support does not require Acorn. PHP is `^8.4` and `illuminate/support` is `^13.0`.
 
 ## Before the commit
 

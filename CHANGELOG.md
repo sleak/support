@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 1.1.0 - 2026-12-02
+
+- PHP 8.4 and Laravel 13 are the only supported versions.
+- Tests run on Pest 5.3.
+
 ## 1.0.1 - 2026-11-30
 
 - Shared bug and feature-request templates.
